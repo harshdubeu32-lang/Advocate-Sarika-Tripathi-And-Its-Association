@@ -1,0 +1,115 @@
+:root {
+    --primary: #0b132b;
+    --gold: #d4af37;
+    --light: #f5f7fa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--light);
+    color: #222;
+}
+
+/* NAV */
+nav {
+    background: var(--primary);
+    color: white;
+    padding: 18px 50px;
+    display: flex;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* SECTION */
+section {
+    padding: 80px 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 130px 20px;
+    background: var(--primary);
+    color: white;
+}
+
+.hero button {
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: var(--gold);
+    border: none;
+    font-weight: bold;
+}
+
+/* CONSULT + CONTACT */
+.consult-contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
+}
+
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25d366;
+    padding: 14px;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+}
+
+@media(max-width:900px) {
+    .consult-contact {
+        grid-template-columns: 1fr;
+    }
+}

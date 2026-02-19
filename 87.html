@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advocate Sarika Tripathi And Its Association | Legal Consultant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0b132b;
+            --gold: #d4af37;
+            --light: #f6f8fb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--light);
+            color: #222;
+        }
+
+        /* ===== TOP BAR ===== */
+        .topbar {
+            background: #000;
+            color: #fff;
+            padding: 6px 30px;
+            font-size: 14px;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav h2 {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            background: none;
+            border: none;
+            color: white;
+        }
+
+        /* ===== HERO ===== */
+        #hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 100px 60px;
+            gap: 40px;
+        }
+
+        #hero-text h1 {
+            font-size: 46px;
+            color: var(--primary);
+        }
+
+        #hero-text p {
+            font-size: 18px;
+            margin: 20px 0;
+        }
+
+        #hero button {
+            margin-top: 20px;
+            padding: 12px 28px;
+            background: var(--gold);
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        #hero img {
+            width: 100%;
+            border-radius: 14px;
+        }
+
+        /* ===== SECTION ===== */
+        section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 45px;
+            color: var(--primary);
+        }
+
+        /* ===== GRID ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+            transition: .3s;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            background: var(--primary);
+            color: white;
+            border-radius: 18px;
+            padding: 50px 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat h2 {
+            color: var(--gold);
+            font-size: 40px;
+        }
+
+        .stat p {
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        /* ===== TESTIMONIAL ===== */
+        .testimonial {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+            font-style: italic;
+        }
+
+        /* ===== CONSULT + CONTACT SIDE BY SIDE ===== */
+        .consult-contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .consult-box,
+        .contact-box {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .15);
+        }
+
+        .consult-box {
+            padding: 30px;
+        }
+
+        .contact-box {
+            padding: 30px;
+        }
+
+        .contact-box p {
+            margin: 12px 0;
+        }
+
+        /* ===== MAP ===== */
+        .map iframe {
+            width: 100%;
+            height: 260px;
+            border-radius: 12px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* ===== WHATSAPP ===== */
+        .whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25d366;
+            padding: 15px;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== DESKTOP NAVBAR HOVER ===== */
+        @media (min-width: 769px) {
+            nav a:hover {
+                color: var(--gold);
+            }
+        }
+
+        /* ===== MOBILE RESPONSIVE - Enhanced for iPhone X and below ===== */
+        @media (max-width: 768px) {
+            .topbar {
+                font-size: 12px;
+                padding: 6px 15px;
+                flex-direction: column;
+                display: flex;
+                justify-content: space-around;
+
+                gap: 4px;
+                text-align: center;
+            }
+
+            nav {
+                padding: 15px 20px;
+            }
+
+            nav h2 {
+                font-size: 18px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            nav a {
+                margin: 10px 0;
+                padding: 12px 40px;
+                display: block;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                transition: background 0.3s;
+            }
+
+            nav a:hover {
+                background: rgba(212, 175, 55, 0.2);
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            #hero {
+                grid-template-columns: 1fr;
+                padding: 60px 20px;
+                text-align: center;
+                gap: 30px;
+            }
+
+            #hero-text h1 {
+                font-size: 32px;
+                line-height: 1.2;
+            }
+
+            #hero-text p {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .stats {
+                padding: 40px 20px;
+                margin: 0 20px;
+                border-radius: 12px;
+            }
+
+            .stat h2 {
+                font-size: 32px;
+            }
+
+            .consult-contact {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 0 20px;
+            }
+
+            .consult-box iframe,
+            .map iframe {
+                height: 350px;
+            }
+
+            .whatsapp {
+                bottom: 80px;
+            }
+        }
+
+        @media (max-width: 375px) {
+
+            /* iPhone X specific tweaks */
+            #hero-text h1 {
+                font-size: 28px;
+            }
+
+            nav h2 {
+                font-size: 16px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <div>📞 +91 9594136019</div>
+        <div>✉ mail@gmail.com</div>
+    </div>
+    <!-- NAV -->
+    <nav>
+        <h2>⚖ Advocate Sarika Tripathi And Its Association</h2>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="http://127.0.0.1:5500/about.html">About</a>
+            <a href="http://127.0.0.1:5500/services.html">Services</a>
+            <a href="http://127.0.0.1:5500/cases.html">Cases</a>
+            <a href="http://127.0.0.1:5500/blog.html">Blog</a>
+            <a href="#consult">Consult</a>
+            <a href="#consult">Contact Us</a>
+        </div>
+        <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </nav>
+    <!-- HERO -->
+    <div id="hero">
+        <div id="hero-text">
+            <h1>Trusted Legal Advice & Strong Representation</h1>
+            <p>Professional consultation for civil, criminal & family law matters.</p>
+            <button onclick="location.href='#consult'">Book Consultation</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb" alt="Legal professional">
+    </div>
+    <!-- SERVICES -->
+    <section id="services">
+        <h2 class="section-title">Practice Areas</h2>
+        <div class="grid">
+            <div class="card">Civil Litigation</div>
+            <div class="card">Criminal Defense</div>
+            <div class="card">Family Law</div>
+            <div class="card">Property Disputes</div>
+            <div class="card">Corporate Law</div>
+            <div class="card">Documentation</div>
+        </div>
+    </section>
+    <!-- STATS -->
+    <section>
+        <div class="stats grid">
+            <div class="stat">
+                <h2 class="count" data-target="500">0</h2>
+                <p>Clients</p>
+            </div>
+            <div class="stat">
+                <h2 class="count" data-target="300">0</h2>
+                <p>Cases Won</p>
+            </div>
+            <div class="stat">
+                <h2 class="count" data-target="8">0</h2>
+                <p>Years Experience</p>
+            </div>
+        </div>
+    </section>
+    <!-- TESTIMONIALS -->
+    <section>
+        <h2 class="section-title">Client Testimonials</h2>
+        <div class="grid">
+            <div class="testimonial">"Highly professional service."</div>
+            <div class="testimonial">"Resolved my dispute quickly."</div>
+            <div class="testimonial">"Very trustworthy advocate."</div>
+        </div>
+    </section>
+    <!-- CONSULT + CONTACT SIDE BY SIDE -->
+    <section id="consult">
+        <h2 class="section-title">Consultation & Contact</h2>
+        <div class="consult-contact">
+            <!-- CONSULTATION FORM -->
+            <div class="consult-box">
+                <h3>Book Consultation</h3>
+                <iframe
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSd9JUU9bvdJVtcEx1OSSONDiplRmAq8ejwBX0rlYp7SIDy_IA/viewform?usp=dialog"
+                    width="100%" height="420" frameborder="0"></iframe>
+            </div>
+            <!-- CONTACT INFO -->
+            <div class="contact-box">
+                <h3>Contact Details</h3>
+                <p><b>Phone:</b> +91 9594136019</p>
+                <p><b>Email:</b> yourmail@gmail.com</p>
+                <p><b>Office:</b> Bhayander City, India</p>
+                <div class="map">
+                    <iframe src="https://maps.google.com/maps?q=Delhi&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        © 2026 Advocate Sarika Tripathi And Its Association | All Rights Reserved
+    </footer>
+    <a class="whatsapp" href="https://wa.me/919594136019" target="_blank">💬</a>
+    <script>
+        // Counter animation
+        document.querySelectorAll(".count").forEach(c => {
+            let t = +c.dataset.target, n = 0;
+            function u() {
+                n += t / 100;
+                if (n < t) {
+                    c.innerText = Math.ceil(n);
+                    requestAnimationFrame(u);
+                } else c.innerText = t;
+            }
+            u();
+        });
+        // Navbar toggle
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+        // Close menu on link click (mobile)
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
